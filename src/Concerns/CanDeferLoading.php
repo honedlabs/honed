@@ -6,7 +6,7 @@ namespace Honed\Honed\Concerns;
 
 use Inertia\DeferProp;
 use Inertia\Inertia;
-use Inertia\LazyProp;
+use Inertia\OptionalProp;
 use LogicException;
 
 /**
@@ -51,8 +51,8 @@ trait CanDeferLoading
     /**
      * Lazily load the instance.
      */
-    public function lazy(): LazyProp
+    public function lazy(): OptionalProp
     {
-        return Inertia::lazy(fn () => $this->toArray());
+        return Inertia::optional(fn () => $this->toArray());
     }
 }

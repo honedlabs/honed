@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Inertia\DeferProp;
-use Inertia\LazyProp;
+use Inertia\OptionalProp;
 use Workbench\App\Tables\ProductTable;
 
 beforeEach(function () {
@@ -22,5 +22,5 @@ it('throws an exception if deferrable props are not supported', function () {
 
 it('can lazy load', function () {
     expect($this->table->lazy())
-        ->toBeInstanceOf(LazyProp::class);
+        ->toBeInstanceOf(OptionalProp::class);
 });
